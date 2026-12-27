@@ -1,0 +1,140 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Variable",
+    "Segoe UI Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.018em;
+  }
+}
+
+/* Números tabulares estilo Apple Maps / macOS System Settings (sem zero cortado de terminal) */
+.apple-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+  letter-spacing: -0.012em;
+}
+
+/* Apple-Maps-style current GPS position indicator */
+.pinpoint-current-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #007aff;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.32),
+    0 0 0 6px rgba(0, 122, 255, 0.16);
+}
+
+/* Draggable destination pin */
+.pinpoint-target-pin {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #dc2626;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+}
+.pinpoint-target-pin::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+.pinpoint-target-pin:active {
+  cursor: grabbing;
+}
+
+/* Draggable route waypoint markers */
+.pinpoint-waypoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  cursor: grab;
+}
+.pinpoint-waypoint:active {
+  cursor: grabbing;
+}
+.pinpoint-waypoint.is-start {
+  background: #18181b;
+}
+.pinpoint-waypoint.is-mid {
+  background: #007aff;
+}
+.pinpoint-waypoint.is-end {
+  background: #dc2626;
+}
+
+/* Subtle MapLibre control overrides */
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+  border: 1px solid rgba(113, 113, 122, 0.25) !important;
+}
+
+.dark .maplibregl-ctrl-group {
+  background: #18181b !important;
+  border-color: #27272a !important;
+}
+
+.dark .maplibregl-ctrl-group button {
+  filter: invert(0.88);
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}

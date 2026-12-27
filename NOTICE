@@ -1,0 +1,16 @@
+PinPoint GPS
+Copyright 2026 The PinPoint GPS Contributors
+
+This product includes software developed as part of the PinPoint GPS project.
+Any redistribution or derivative work must retain this NOTICE file in accordance
+with Section 4(d) of the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+Third-Party Components & External Runtime Dependencies
+-------------------------------------------------------------------------------
+
+- Tauri (https://tauri.app) — Licensed under MIT OR Apache-2.0
+- MapLibre GL JS (https://maplibre.org) — Licensed under BSD-3-Clause
+- OpenFreeMap / OpenStreetMap Map Data — © OpenMapTiles © OpenStreetMap contributors (ODbL)
+- Inter Typeface — Licensed under SIL Open Font License 1.1
+- pymobiledevice3 (external Python sidecar dependency, not bundled in source) — Licensed under GPL-3.0-or-later
