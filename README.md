@@ -14,7 +14,8 @@ Designed primarily for **macOS** (Apple Silicon & Intel) with full cross-platfor
   - **Fixed Point:** Place device GPS at an exact coordinate with distance and suggested cooldown calculation.
   - **Multi-Stop Street Route:** Snap paths to real street networks (OSRM), drag stops on the map, configure **scheduled dwell pauses per stop** with live countdown, loop routes, and import/export `.gpx` tracks.
   - **360° Manual Joystick:** Real-time directional movement via pointer/touch or `WASD` / Arrow keys with speed presets (*Walk*, *Cycle*, *Drive*), continuous slider (2–120 km/h), and natural speed variation (±10%).
-- **Simultaneous Multi-Device Control:** Target one or multiple connected iOS/Android/Virtual devices concurrently.
+- **USB & Wireless (Wi-Fi) iOS Connectivity:** Automatic USB (`userspace` tunnel) and wireless Wi-Fi discovery/simulation on macOS via Apple CoreDevice (`remotepairingd` / `NativeRemotedTunnel`, no `sudo` required), plus cross-platform `RemotePairing` / `tunneld` and Android `adb` support.
+- **Simultaneous Multi-Device Control:** Target one or multiple connected iOS/Android devices concurrently.
 - **Persistent Favorites & JSON Backup:** Native atomic persistence in the OS application config directory (`favorites.json`) with JSON import/export.
 - **Native macOS Menu Bar / System Tray:** Quick menu to open the window, pause/resume routes, restore original GPS, or quit cleanly.
 - **Multi-Language & System Theme:** Automatic OS Light/Dark synchronization (with manual override) and 1-click localization in **Português (Brasil)**, **Español**, and **English (US)**.
@@ -70,7 +71,14 @@ flowchart LR
 
 ## Production Build
 
-1. *(Optional)* Bundle the Python sidecar into a standalone executable via PyInstaller:
+### macOS (Signed `.app` + Clean `.dmg` Installer)
+Run the automated build script, which bundles the standalone Python sidecar with `Entitlements.plist`, builds `PinPoint GPS.app`, validates sidecar health, and packages the Retina `.dmg` installer:
+```bash
+./scripts/build_macos.sh
+```
+
+### Cross-Platform Manual Build (Windows / Linux / macOS)
+1. Bundle the Python sidecar into a standalone executable via PyInstaller:
    ```bash
    ./sidecar/build_sidecar.sh
    ```
