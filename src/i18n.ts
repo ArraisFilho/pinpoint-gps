@@ -13,6 +13,7 @@ export interface Translations {
   selectAllDevices: string;
   activeCountSuffix: string;
   refreshDevices: string;
+  noDevicesFound: string;
   noDeviceSelected: string;
   modeFixed: string;
   modeRoute: string;
@@ -109,6 +110,7 @@ export const TRANSLATIONS: Record<LocaleCode, Translations> = {
     selectAllDevices: "Todos",
     activeCountSuffix: "alvo(s)",
     refreshDevices: "Atualizar dispositivos conectados",
+    noDevicesFound: "Nenhum aparelho detectado via USB ou Wi-Fi. Desbloqueie o iPhone na mesma rede (ou conecte o cabo) e clique em atualizar.",
     noDeviceSelected: "Marque pelo menos um dispositivo antes de iniciar.",
     modeFixed: "Ponto Fixo",
     modeRoute: "Rota",
@@ -203,6 +205,7 @@ export const TRANSLATIONS: Record<LocaleCode, Translations> = {
     selectAllDevices: "Todos",
     activeCountSuffix: "activo(s)",
     refreshDevices: "Actualizar dispositivos conectados",
+    noDevicesFound: "Ningún dispositivo detectado por USB o Wi-Fi. Desbloquee el iPhone en la misma red (o conecte el cable) y pulse actualizar.",
     noDeviceSelected: "Marque al menos un dispositivo antes de iniciar.",
     modeFixed: "Punto Fijo",
     modeRoute: "Ruta",
@@ -297,6 +300,7 @@ export const TRANSLATIONS: Record<LocaleCode, Translations> = {
     selectAllDevices: "All",
     activeCountSuffix: "selected",
     refreshDevices: "Refresh connected devices",
+    noDevicesFound: "No devices detected over USB or Wi-Fi. Unlock your iPhone on the same network (or plug in USB) and click refresh.",
     noDeviceSelected: "Select at least one device before starting.",
     modeFixed: "Fixed Point",
     modeRoute: "Route",

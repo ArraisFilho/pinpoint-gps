@@ -423,20 +423,24 @@ export const App: React.FC = () => {
     setRefreshingDevices(true);
     try {
       const res = await apiListDevices();
-      if (res.ok && res.devices.length > 0) {
+      if (res.ok) {
         setDevices(res.devices);
-        setSelectedDeviceIds((prev) => {
-          const validPrev = prev.filter((id) => res.devices.some((d) => d.id === id));
-          const physical = res.devices.find((d) => d.platform !== "mock");
-          if (
-            (validPrev.length === 0 ||
-              (validPrev.length === 1 && validPrev[0].startsWith("mock:"))) &&
-            physical
-          ) {
-            return [physical.id];
-          }
-          return validPrev.length > 0 ? validPrev : [res.devices[0].id];
-        });
+        if (res.devices.length === 0) {
+          setSelectedDeviceIds([]);
+        } else {
+          setSelectedDeviceIds((prev) => {
+            const validPrev = prev.filter((id) => res.devices.some((d) => d.id === id));
+            const physical = res.devices.find((d) => d.platform !== "mock");
+            if (
+              (validPrev.length === 0 ||
+                (validPrev.length === 1 && validPrev[0].startsWith("mock:"))) &&
+              physical
+            ) {
+              return [physical.id];
+            }
+            return validPrev.length > 0 ? validPrev : [res.devices[0].id];
+          });
+        }
       }
     } catch (err) {
       setStatus({ kind: "error", detail: String(err) });
@@ -1106,30 +1110,36 @@ export const App: React.FC = () => {
             </div>
 
             <div className="max-h-28 divide-y divide-zinc-100 overflow-y-auto rounded-lg border border-zinc-300/90 bg-white shadow-2xs dark:divide-zinc-800 dark:border-zinc-700/90 dark:bg-zinc-800/80">
-              {devices.map((d) => {
-                const checked = selectedDeviceIds.includes(d.id);
-                return (
-                  <label
-                    key={d.id}
-                    className="flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-xs hover:bg-zinc-50 dark:hover:bg-zinc-800"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleDeviceSelection(d.id)}
-                        className="accent-[#007AFF]"
-                      />
-                      <span className="truncate font-medium text-zinc-800 dark:text-zinc-100">
-                        {d.name}
+              {devices.length === 0 ? (
+                <div className="px-2.5 py-2 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400">
+                  {t.noDevicesFound}
+                </div>
+              ) : (
+                devices.map((d) => {
+                  const checked = selectedDeviceIds.includes(d.id);
+                  return (
+                    <label
+                      key={d.id}
+                      className="flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-xs hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleDeviceSelection(d.id)}
+                          className="accent-[#007AFF]"
+                        />
+                        <span className="truncate font-medium text-zinc-800 dark:text-zinc-100">
+                          {d.name}
+                        </span>
                       </span>
-                    </span>
-                    <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:bg-zinc-700/70 dark:text-zinc-300">
-                      {d.connection}
-                    </span>
-                  </label>
-                );
-              })}
+                      <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:bg-zinc-700/70 dark:text-zinc-300">
+                        {d.connection}
+                      </span>
+                    </label>
+                  );
+                })
+              )}
             </div>
           </section>
 
